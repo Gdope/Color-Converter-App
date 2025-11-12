@@ -82,4 +82,20 @@ input[type="number"] {
   position: absolute;
   inset: 0;
   z-index: -1;
+  transition: background-color 0.2s ease;
+}
+
+@media (max-width: 500px) {
+  .converter {
+    height: 60vh;
+    row-gap: 5rem;
+  }
+  converter h1 {
+    font-size: 3.5rem;
+  }
+
+  .input-groups {
+    flex-direction: column;
+    row-gap: 2rem;
+  }
 }
