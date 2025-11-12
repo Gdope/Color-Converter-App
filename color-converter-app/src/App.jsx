@@ -1,35 +1,48 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React, { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App = () => {
+  const [rgb, setRgb] = useState({ r: 255, g: 103, b: 87 });
+  const [hex, setHex] = useState("#ff6757");
+
+  const handleRgbChange = (e) => {
+    const { name, value } = e.target;
+    setRgb({ ...rgb, [name]: Number(value) });
+  };
+
+  const handleHexChange = (e) => {
+    setHex(e.target.value);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="app">
+      <div className="converter">
+        <h1>Color Converter</h1>
+        <div className="rgb-section">
+          <h2>RGB</h2>
+          <div className="input-groups">
+            <div className="input-group">
+              <label>R:</label>
+              <input type="number" name="r" min="0" max="255" value={255} />
+            </div>
+            <div className="input-group">
+              <label>G:</label>
+              <input type="number" name="g" min="0" max="255" value={103} />
+            </div>
+            <div className="input-group">
+              <label>B:</label>
+              <input type="number" name="b" min="0" max="255" value={87} />
+            </div>
+          </div>
+        </div>
+        <div className="hex-section">
+          <h2>HEX</h2>
+          <input type="text" maxLength={7} value="#ff6757" />
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+      <div className="color-preview" style={{ backgroundColor: hex }}></div>
+    </div>
+  );
+};
 
-export default App
+export default App;
